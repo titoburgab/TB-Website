@@ -31,21 +31,21 @@
     .topbar-back {
       display: inline-flex; align-items: center; gap: 8px;
       text-decoration: none; color: var(--muted);
-      font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
       transition: color .2s;
     }
     .topbar-back:hover { color: var(--accent); }
     .topbar-logo { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: .08em; color: var(--white); text-decoration: none; }
     .topbar-logo span { color: var(--accent); }
     .topbar-nav { display: flex; gap: 24px; }
-    .topbar-nav a { font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color .2s; }
+    .topbar-nav a { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color .2s; }
     .topbar-nav a:hover, .topbar-nav a.active { color: var(--accent); }
 
     .cat-hero {
       padding: 80px 48px 64px; border-bottom: 1px solid var(--line);
       display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: end;
     }
-    .cat-label { font-size: 10px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+    .cat-label { font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
     .cat-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(52px, 7vw, 88px); line-height: .92; letter-spacing: .02em; color: var(--white); }
     .cat-title em { color: var(--accent); font-style: normal; }
     .cat-right { padding-bottom: 6px; }
@@ -75,7 +75,7 @@
     .proj-num { font-family: 'Bebas Neue', sans-serif; font-size: 11px; letter-spacing: .12em; color: rgba(239,144,0,.5); }
     .proj-title { font-size: 14px; font-weight: 700; color: var(--white); line-height: 1.25; margin-top: 2px; }
     .proj-sub { font-size: 11px; color: var(--muted); font-weight: 500; }
-    .proj-cta { display: inline-flex; align-items: center; gap: 5px; font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin-top: 8px; transition: color .2s, gap .2s; }
+    .proj-cta { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin-top: 8px; transition: color .2s, gap .2s; }
     .proj-card:hover .proj-cta { color: var(--accent); gap: 9px; }
     .proj-card.coming-soon { pointer-events: none; opacity: .45; }
 
@@ -86,7 +86,7 @@
     .footer-contact a:hover { color: var(--accent); }
 
     @media (max-width: 960px) { .work-grid { grid-template-columns: repeat(2, 1fr); } .cat-hero { grid-template-columns: 1fr; gap: 32px; } }
-    @media (max-width: 600px) { .topbar { padding: 14px 20px; } .cat-hero { padding: 48px 20px 40px; } .work-grid-wrap { padding: 40px 20px 64px; } .work-grid { grid-template-columns: 1fr; } .page-footer { flex-direction: column; gap: 12px; padding: 16px 20px; text-align: center; } }
+    @media (max-width: 600px) { .topbar { flex-wrap: wrap; row-gap: 12px; } .topbar-nav { order: 3; width: 100%; justify-content: space-between; gap: 8px; } .topbar-nav a { white-space: nowrap; letter-spacing: .08em; } .topbar { padding: 14px 20px; } .cat-hero { padding: 48px 20px 40px; } .work-grid-wrap { padding: 40px 20px 64px; } .work-grid { grid-template-columns: 1fr; } .page-footer { flex-direction: column; gap: 12px; padding: 16px 20px; text-align: center; } }
   </style>
 </head>
 <body>

@@ -14,11 +14,11 @@
     body { background: var(--bg); color: var(--white); font-family: 'Syne', sans-serif; }
 
     .topbar { display: flex; align-items: center; justify-content: space-between; padding: 18px 48px; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 50; background: rgba(28,28,28,.96); backdrop-filter: blur(12px); }
-    .topbar-back { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; transition: color .2s; }
+    .topbar-back { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; transition: color .2s; }
     .topbar-back:hover { color: var(--accent); }
     .topbar-logo { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: .08em; color: var(--white); text-decoration: none; }
     .topbar-logo span { color: var(--accent); }
-    .topbar-cat { font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .topbar-cat { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 
     /* Flex-centered, dark letterbox band: the video is capped at its native 1280x720 below so it's never upscaled past real resolution (avoids pixelation on wide viewports). */
     .proj-hero { width: 100%; display: flex; align-items: center; justify-content: center; padding: 56px 24px; background: #0a0a0a; }
@@ -38,7 +38,7 @@
     .vp-onair { position: absolute; top: 20px; left: 20px; z-index: 3; display: flex; align-items: center; gap: 7px; padding: 6px 10px 6px 8px; background: rgba(10,10,10,.55); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(6px); opacity: 0; transform: translateY(-6px); transition: opacity .3s ease, transform .3s ease; }
     .vp-onair.show { opacity: 1; transform: translateY(0); }
     .vp-onair-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: vpPulse 1.6s ease-out infinite; }
-    .vp-onair-text { font-size: 9px; font-weight: 700; letter-spacing: .16em; color: var(--white); text-transform: uppercase; }
+    .vp-onair-text { font-size: 11px; font-weight: 700; letter-spacing: .16em; color: var(--white); text-transform: uppercase; }
     @keyframes vpPulse { 0% { box-shadow: 0 0 0 0 rgba(239,144,0,.55); } 70% { box-shadow: 0 0 0 7px rgba(239,144,0,0); } 100% { box-shadow: 0 0 0 0 rgba(239,144,0,0); } }
 
     .vp-center-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%) scale(1); width: 76px; height: 76px; border-radius: 50%; border: 1.5px solid rgba(242,242,242,.55); background: rgba(10,10,10,.35); backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 10px 34px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.04); transition: transform .4s cubic-bezier(.34,1.56,.64,1), opacity .3s ease, border-color .25s ease, background-color .25s ease; z-index: 2; }
@@ -60,7 +60,7 @@
     .vp-btn:active { transform: scale(.92); }
     .vp-btn:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 3px; }
 
-    .vp-time { font-size: 10px; font-weight: 700; letter-spacing: .06em; color: var(--white); opacity: .8; font-variant-numeric: tabular-nums; min-width: 30px; flex-shrink: 0; }
+    .vp-time { font-size: 11px; font-weight: 700; letter-spacing: .06em; color: var(--white); opacity: .8; font-variant-numeric: tabular-nums; min-width: 30px; flex-shrink: 0; }
     .vp-time.duration { text-align: right; opacity: .5; }
 
     .vp-track-wrap { position: relative; flex: 1; height: 18px; display: flex; align-items: center; cursor: pointer; }
@@ -81,7 +81,7 @@
 
     .proj-wrap { max-width: 900px; margin: 0 auto; padding: 64px 48px 96px; }
     .proj-meta-row { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
-    .proj-cat-tag { font-size: 9px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); border: 1px solid rgba(239,144,0,.35); padding: 5px 12px; }
+    .proj-cat-tag { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); border: 1px solid rgba(239,144,0,.35); padding: 5px 12px; }
     .proj-year { font-size: 11px; font-weight: 600; color: var(--dim); letter-spacing: .1em; }
     .proj-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px, 6vw, 72px); line-height: .92; letter-spacing: .02em; color: var(--white); margin-bottom: 12px; }
     .proj-client { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 48px; }
@@ -90,13 +90,13 @@
     .proj-desc { font-size: 15px; line-height: 1.8; color: var(--muted); }
     .proj-desc p + p { margin-top: 20px; }
     .sidebar-block { margin-bottom: 36px; }
-    .sidebar-label { font-size: 9px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .sidebar-label { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
     .sidebar-value { font-size: 13px; color: var(--muted); line-height: 1.7; }
     .sidebar-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .sidebar-tag { font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); border: 1px solid var(--line); padding: 4px 9px; }
+    .sidebar-tag { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); border: 1px solid var(--line); padding: 4px 9px; }
 
     .proj-nav { display: flex; justify-content: space-between; align-items: center; padding: 32px 48px; border-top: 1px solid var(--line); }
-    .proj-nav a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; transition: color .2s; }
+    .proj-nav a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; transition: color .2s; }
     .proj-nav a:hover { color: var(--accent); }
     .page-footer { border-top: 1px solid var(--line); padding: 20px 48px; display: flex; align-items: center; justify-content: space-between; }
     .footer-copy { font-size: 11px; color: var(--dim); }
