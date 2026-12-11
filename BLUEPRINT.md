@@ -1,39 +1,44 @@
 # BLUEPRINT: TB_Webside (titoburga.app portfolio site)
 
-_Last updated: 2026-12-11_
+_Last updated: 2026-12-11 (second checkpoint)_
 
 ## 1. Working on
-Maintain the portfolio site at **titoburga.app** (static HTML on Vercel project `tb-website`, auto-deployed from GitHub `main`). This session added a new Motion & Broadcast project, **The Mariachi** (an AI-generated video), then cleaned up site-wide legibility (text under 11px) and tidied Vercel/git housekeeping. The task is finished; nothing is mid-flight.
+Maintain the portfolio site at **titoburga.app** (static HTML on Vercel project `tb-website`, auto-deployed from GitHub `main`). This session added a new Motion & Broadcast project, **The Mariachi** (an AI-generated video), then cleaned up site-wide legibility: text under 11px, low-contrast gray text, a phone overflow on Bulla, and small AMYG text. Vercel/git housekeeping was also done. All of it is committed, pushed and live; nothing is mid-flight.
 
 ## 2. Where we are
 - Done:
-  - **The Mariachi project is live** (tested: requested from Vercel's edge, all 4 URLs returned 200; user confirmed they can see the site at https://www.titoburga.app/). It is card 01 on `work-motion.html`, with its own page `project-mariachi.html` and the same custom video player as Juntos Podemos. (tested)
-  - **Renumbering** for the new first card: grid numbers 01-10, count "10 Projects", and the topbar counter on the 9 older motion pages changed from "NN / 09" to "NN+1 / 10". (tested, in screenshots)
-  - **Card image** is a 0.4 MB JPEG (was 3.8 MB PNG). **Video** compressed 12.9 MB to 6.5 MB (H.264 CRF 25, 1280x720, 34 s, AAC 128k, faststart). Same frame compared before/after, looked identical; playback tested in headless Chrome (duration 0:34, no decode error). (tested)
-  - **Small text**: every `font-size` under 11px (7, 8, 9, 9.5, 10px) raised to 11px in 48 live HTML files. `project-amyg.html` deliberately skipped (7-8px text inside a deck mockup). Horizontal-overflow check on all 98 pages at 1440px and 390px before/after: no new overflowing pages. (tested)
-  - **Mobile header fix** on the 5 category pages (`work-ux-ui`, `work-web-design`, `work-motion`, `work-brand`, `work-ai-automation`): at max-width 600px the topbar now wraps and the nav takes its own row (it used to cut off Brand and AI). Overflow on those pages went 51px to 0. (tested, screenshot of work-motion at 390px)
-  - **Vercel bypass secret revoked**: `npx vercel api /v1/projects/tb-website/protection-bypass -X PATCH` with a revoke body; afterwards `protectionBypass` is `{}` (0 secrets). (tested)
-  - **Resume PDF** `Tito-Burga-Resume.pdf` added to `.gitignore` (kept private; nothing on the site links to it, `resume.html` prints from the browser). (tested: git no longer lists it)
-  - Everything committed and pushed: `af655ba`, `cf64e4a`, `e8bbd43`, `7fc630e`. `git status` clean, 0 commits ahead of `origin/main`. Vercel production deployments for each push were Ready. (tested)
-  - titoburga.app now loads on the user's Mac (user confirmed), so the old DNS-filter problem is resolved.
+  - **The Mariachi project is live** (tested: requested from Vercel's edge, all 4 URLs returned 200; user confirmed they can see the site at https://www.titoburga.app/). Card 01 on `work-motion.html`, own page `project-mariachi.html`, same custom video player as Juntos Podemos. (tested)
+  - **Renumbering** for the new first card: grid numbers 01-10, count "10 Projects", topbar counter on the 9 older motion pages "NN / 09" to "NN+1 / 10". (tested)
+  - **Card image** 0.4 MB JPEG (was 3.8 MB PNG); **video** compressed 12.9 MB to 6.5 MB (H.264 CRF 25, 1280x720, 34 s, AAC 128k, faststart); frame compared, playback tested. (tested)
+  - **Small text**: every `font-size` under 11px raised to 11px in all live HTML files, including `project-amyg.html` (done in a second pass; badges checked in screenshots: NEW, VIP, Most Popular, Official all fit). 0 declarations under 11px remain in live pages. (tested: grep + screenshots)
+  - **Mobile header fix** on the 5 `work-*` pages (topbar wraps, nav on its own row at max-width 600px). Overflow 51px to 0. (tested)
+  - **Contrast pass**: shared `--dim` gray `#555` changed to `#8a8a8a` (about 4.9:1 on #1C1C1C, 4.7:1 on #202020) in all pages that define it (including the 5 `work-*` pages and `resume.html`, which use aligned spacing `--dim:      #555;`); home page `--muted-dark` `#444444` to `#8a8a8a`; `.proj-num` card numbers on the 5 category pages `rgba(239,144,0,.5)` to `.85`; `.topbar-counter` `#555` to `#8a8a8a` on bulla/nbc4/nbcalories; bulla label `rgba(56,56,56,0.6)` to `0.78`; AMYG `--muted-dark` `rgba(255,255,255,0.26)` to `0.55`. Measured with a computed-contrast script over all 98 pages at 1440px: failing text elements 559 to 86, pages with failures 49 to 5. (tested)
+  - **Bulla phone overflow fixed**: `.divider-line` `width: 404px` changed to `width: min(404px, 100%)`. Overflow check on all 98 pages at 1440px and 390px: none overflow. (tested)
+  - **Vercel bypass secret revoked** (0 left); **resume PDF** `Tito-Burga-Resume.pdf` git-ignored (kept private). (tested)
+  - Everything committed and pushed: `af655ba`, `cf64e4a`, `e8bbd43`, `7fc630e`, `9888cc2` (BLUEPRINT), `23248c4` (contrast, Bulla, AMYG, CHANGELOG). `git status` clean, 0 commits ahead of `origin/main` at the time of this checkpoint.
+  - titoburga.app loads on the user's Mac (user confirmed), so the old DNS-filter problem is resolved.
 - In progress: nothing.
-- Next step: nothing required. Optional cleanups, in rough priority order:
-  1. Site-wide low-contrast text: the `--dim` gray `#555` on the `#1C1C1C` background (counters, footer text, card numbers, sidebar labels) fails WCAG AA (about 2.3:1). Flagged by the impeccable hook on about 20 pages. Fix would be one shared color change plus screenshots.
-  2. `project-bulla.html` already overflows horizontally at 390px (existed before this session, untouched).
-  3. `project-amyg.html` still has 7-8px text inside its deck mockup (skipped on purpose).
+- Next step: nothing required. Only optional, low-priority items remain:
+  1. 86 text elements still fail contrast, all inside client case studies' own palettes: `project-nbcalories.html` (54; white on cyan, cyan on white), `project-nbc4.html` (23; light theme), `project-bulla.html` (7), `index.html` (1), `project-amyg.html` (1). Left as designed because fixing them would change the client designs. Needs a design decision per page.
+  2. The impeccable hook still reports design opinions on `project-amyg.html` (colored glow shadow, small uppercase label above the hero headline). Not bugs; left as the page's own style.
 - To check / report back:
   - If the user adds another motion project, repeat the renumbering (see Lessons: "Adding a project to a category").
-  - The progress-bar orange glow in the video player was flagged by the hook as a "glow shadow"; left standing on purpose because it is the shared player pattern on every motion page.
+  - The progress-bar orange glow in the video player was flagged by the hook as a "glow shadow"; left standing because it is the shared player pattern on every motion page.
+  - `BLUEPRINT.md` itself was edited after the last push, so it shows as uncommitted until the user decides to commit it.
 
 ## 3. Files in use
-- `project-mariachi.html`: The Mariachi project page, copied from `project-juntos.html` (new this session; contains a `readyState` guard so the duration label does not stay 0:00)
-- `brand_assets/The-Mariachi/The-Mariachi.mp4` and `.jpg`: compressed video and card/poster image (new). The original 3.8 MB PNG is at `~/Downloads/The-Mariachi-original.png`; the original 12.9 MB video is at `~/Downloads/The-Mariachi.mp4`.
-- `work-motion.html`: Motion & Broadcast grid; new card 01, numbering, count, mobile header fix (changed)
-- `project-hyperlocal`, `project-luis`, `project-trust`, `project-vegas-underwater`, `project-first-alert`, `project-8newsnow-5p`, `project-before-sunrise`, `project-all-access`, `project-juntos` (`.html`): the 9 older motion pages; only the topbar counter changed (changed)
-- `work-ux-ui.html`, `work-web-design.html`, `work-brand.html`, `work-ai-automation.html`: mobile header wrap fix (changed)
-- 48 live HTML files (all but `project-amyg.html`): font sizes raised to 11px (changed)
-- `CHANGELOG.md`: dated entry for 2026-12-11 (changed)
-- `.gitignore`: now also ignores `Tito-Burga-Resume.pdf` (changed)
+- `project-mariachi.html`: The Mariachi project page, copied from `project-juntos.html` (new; has a `readyState` guard so the duration label does not stay 0:00)
+- `brand_assets/The-Mariachi/The-Mariachi.mp4` and `.jpg`: compressed video and card/poster (new). Originals: `~/Downloads/The-Mariachi.mp4` (12.9 MB video) and `~/Downloads/The-Mariachi-original.png` (3.8 MB PNG).
+- `work-motion.html`: Motion & Broadcast grid; new card 01, numbering, count, mobile header fix, card-number contrast (changed)
+- The 9 older motion pages (`project-hyperlocal`, `-luis`, `-trust`, `-vegas-underwater`, `-first-alert`, `-8newsnow-5p`, `-before-sunrise`, `-all-access`, `-juntos`): topbar counter changed
+- `work-ux-ui.html`, `work-web-design.html`, `work-brand.html`, `work-ai-automation.html`: mobile header wrap fix, `--dim` and card-number contrast (changed)
+- `index.html`: `--muted-dark` lightened (changed)
+- `project-bulla.html`: divider width cap (phone overflow), label and counter contrast (changed)
+- `project-amyg.html`: all sub-11px text raised to 11px, `--muted-dark` alpha raised (changed)
+- `project-nbc4.html`, `project-nbcalories.html`: top-bar counter gray only (changed)
+- About 44 live pages: `--dim` color and 11px font sizes (changed)
+- `CHANGELOG.md`: 2026-12-11 entry covering all of the above (changed)
+- `.gitignore`: also ignores `Tito-Burga-Resume.pdf` (changed)
 - `Tito-Burga-Resume.pdf`: user's local resume, git-ignored (not changed)
 - `serve.mjs`, `screenshot.mjs`: local server (port 3000 hardcoded) and screenshot script (not changed)
 - `package.json`, `package-lock.json`, `.vercel/repo.json`, `.env.local`: Vercel CLI setup from 2026-11-13 (not changed; `.env.local` holds a token, never copy it anywhere)
@@ -50,7 +55,11 @@ Maintain the portfolio site at **titoburga.app** (static HTML on Vercel project 
 - Added a wrap rule in the max-width 600px media query of the 5 `work-*` pages so the topbar nav sits on its own row.
 - Revoked the Vercel "Protection Bypass for Automation" secret (the 2026-11-13 CLI setup had created it).
 - Added `Tito-Burga-Resume.pdf` to `.gitignore`.
-- Commits (all pushed): `af655ba` Add The Mariachi to Motion & Broadcast; `cf64e4a` Compress The Mariachi video; `e8bbd43` Raise small text to 11px, fix mobile category headers; `7fc630e` Ignore resume PDF.
+- Contrast pass (second round): `--dim` `#555` to `#8a8a8a` site-wide, home `--muted-dark` `#444444` to `#8a8a8a`, `.proj-num` color alpha `.5` to `.85` on the 5 category pages, bulla/nbc4/nbcalories `.topbar-counter` to `#8a8a8a`, bulla label alpha `0.6` to `0.78`, AMYG `--muted-dark` alpha `0.26` to `0.55`. Failing text elements 559 to 86.
+- `project-bulla.html`: `.divider-line` `width: min(404px, 100%)` (fixes 7px sideways overflow at 390px).
+- `project-amyg.html`: the previously skipped sub-11px text (7, 8, 9, 10px) raised to 11px.
+- Added these to the 2026-12-11 `CHANGELOG.md` entry. Commit `23248c4`, pushed; Vercel auto-deployed.
+- Commits (all pushed): `af655ba` Add The Mariachi to Motion & Broadcast; `cf64e4a` Compress The Mariachi video; `e8bbd43` Raise small text to 11px, fix mobile category headers; `7fc630e` Ignore resume PDF; `9888cc2` Update BLUEPRINT; `23248c4` Improve text contrast, fix Bulla mobile overflow, enlarge AMYG text.
 - Vercel auto-deployed each push to production (Ready in about 15 s each); the user's Vercel screenshot showed production serving `cf64e4a` on www.titoburga.app and `tb-website-bice.vercel.app`.
 
 ### 2026-11-13
@@ -60,9 +69,13 @@ Maintain the portfolio site at **titoburga.app** (static HTML on Vercel project 
 - No site/HTML code changed. Nothing committed or pushed.
 
 ## 5. Failures
-- [open] Low-contrast text (`--dim` #555 on #1C1C1C) across about 20 pages, flagged by the impeccable hook as "attribution unknown" (pre-existing). Not fixed; needs one shared color decision.
-- [open] `project-bulla.html` overflows horizontally at 390px wide. Existed in the baseline measurement before any change this session.
-- [open, deliberate] `project-amyg.html` still has 7-8px text inside a deck mockup.
+- [open, deliberate] 86 text elements still fail contrast inside client case studies' own palettes (`project-nbcalories.html` 54, `project-nbc4.html` 23, `project-bulla.html` 7, `index.html` 1, `project-amyg.html` 1). Not fixed to avoid changing client designs.
+- [resolved] Low-contrast gray (`--dim` `#555`, about 2.3:1) on about 44 pages: changed to `#8a8a8a` plus related fixes; 559 failing elements to 86 (see Changes).
+- [resolved] `project-bulla.html` overflowed horizontally by 7px at 390px: `.divider-line` was a fixed 404px; now `min(404px, 100%)`.
+- [resolved] `project-amyg.html` 7-10px text: raised to 11px after checking the badges in screenshots (VIP, Most Popular, NEW, Official fit; no clipping, no overflow).
+- [resolved] First `--dim` sed missed 6 pages because their CSS uses aligned spacing (`--dim:      #555;`); the contrast audit exposed them (42 + 11 elements) and a second sed with `[[:space:]]+` fixed them.
+- [resolved] My AMYG badge-area screenshots were blank or in the wrong place: the Puppeteer `clip` needs page coordinates (add `scrollX`/`scrollY`), and elements that fade in on scroll were invisible. Fixed by adding the scroll offset and injecting `*{opacity:1!important;transform:none!important}` for the capture only.
+- [resolved] A memory file was first written to a wrongly spelled folder (`TB_Projects` with an underscore instead of the real `TB-Projects`); moved to the right memory folder and removed the stray folder.
 - [resolved] Port 3000 answered 404 for this site because another project's Next.js server (TB_Dashboard, PID found with `lsof -nP -iTCP:3000`) was running there. Left it alone; served this site with `python3 -m http.server 3001 --bind 127.0.0.1` instead, then stopped it.
 - [resolved] Video player duration label stayed "0:00" although the video had loaded (34 s): the `loadedmetadata` event fired before the script attached its listener. Fixed in `project-mariachi.html` with `if (video.readyState >= 1) durationEl.textContent = fmt(video.duration);`. The same pattern exists on the older player pages and was not changed.
 - [resolved] First bulk font-size `sed` did nothing: `sed ... $FILES` in zsh passed one long string ("File name too long"), and the "after" overflow measurement was therefore identical to the baseline. Redone with `grep -l ... | xargs sed -i '' -E ...`; 48 files changed.
@@ -78,6 +91,27 @@ Maintain the portfolio site at **titoburga.app** (static HTML on Vercel project 
 - [resolved] `curl` to DoH endpoints failed (exit 60 / 302 page): network is intercepting HTTPS; used `--resolve` to Vercel's IP instead.
 
 ## 6. Lessons
+### Measure contrast with a script, not by eye or by hook (2026-12-11)
+- Tried: fixing the `#555` gray after the impeccable hook flagged about 20 pages.
+- Error / symptom: the hook only shows the first few lines per file; a first sed missed pages whose CSS was spaced differently.
+- Cause: the same variable is written several ways (`--dim:#555`, `--dim:      #555;`), and other pages use their own palettes.
+- Fix: a Puppeteer script run from the project root (`import puppeteer from 'puppeteer'`) that opens every page at 1440px, walks all text elements, finds the effective background by walking up ancestors, composites alpha, and flags ratios under 4.5 (3 for large text). Run before and after; group failures by `color|background` to see which shared value causes most of them (here `rgb(85,85,85)` on `#1C1C1C` was 347 of 559).
+- Next time: grep `--dim` with `[[:space:]]*`, then rerun the audit to catch misses. `#8a8a8a` is the lowest gray that passes on both `#1C1C1C` and `#202020`.
+
+### Screenshot specific elements on long or animated pages (2026-12-11)
+- Tried: Puppeteer `page.screenshot({clip})` around small badges on `project-amyg.html` (11,000px tall page).
+- Error / symptom: clips showed the page hero, or a blank dark rectangle.
+- Cause: `clip` is in page coordinates, not viewport coordinates; some sections fade in on scroll so they are invisible until revealed.
+- Fix: add `scrollX`/`scrollY` to `getBoundingClientRect()`, and for the capture only inject `*{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}`. Compare before/after by serving `git show HEAD:<file>` as a temp file and deleting it afterward.
+- Next time: do it that way first; a full-page screenshot of a page that tall is not readable.
+
+### Fixed-width elements break phones (2026-12-11)
+- Tried: baseline overflow check found `project-bulla.html` 7px too wide at 390px.
+- Error / symptom: horizontal scroll on phones.
+- Cause: `.divider-line { width: 404px }` centered with `left: 50%`.
+- Fix: `width: min(404px, 100%)`.
+- Next time: when overflow is reported, list elements whose `getBoundingClientRect().right > innerWidth`; the culprit is usually a fixed pixel width. A table inside an `overflow-x: auto` wrapper is fine.
+
 ### Adding a project to a category (2026-12-11)
 - Tried: adding The Mariachi as card 01 on Motion & Broadcast.
 - Error / symptom: none, but a new first card breaks several things if only the card is added.
