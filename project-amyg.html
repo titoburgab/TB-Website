@@ -23,7 +23,7 @@
       --white:       #FFFFFF;
       --off-white:   #F0EEEB;
       --muted:       rgba(255,255,255,0.50);
-      --muted-dark:  rgba(255,255,255,0.26);
+      --muted-dark:  rgba(255,255,255,0.55);
       --border:      rgba(255,255,255,0.08);
       --border-red:  rgba(232,69,60,0.28);
       --font-display:'Cormorant Garamond', Georgia, serif;
@@ -51,7 +51,7 @@
     .topbar-back {
       display: inline-flex; align-items: center; gap: 9px;
       text-decoration: none; color: var(--muted-dark);
-      font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
       transition: color .2s ease;
     }
     .topbar-back:hover { color: #EF9000; }
@@ -63,7 +63,7 @@
     }
     .topbar-logo span { color: #EF9000; }
     .topbar-tag {
-      font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
       color: var(--muted-dark);
     }
 
@@ -87,7 +87,7 @@
       display: flex; align-items: center; gap: 36px; list-style: none;
     }
     .ag-links a {
-      font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+      font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
       text-decoration: none; color: var(--muted);
       position: relative; transition: color .22s;
     }
@@ -101,7 +101,7 @@
     .ag-links a:hover::after,
     .ag-links a.active::after { width: 100%; }
     .ag-superfan {
-      font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
       text-decoration: none; color: var(--red);
       border: 1.5px solid var(--red); padding: 9px 20px;
       transition: background .22s ease, color .22s ease;
@@ -137,7 +137,7 @@
       padding: 0 80px 100px; max-width: 980px;
     }
     .ag-hero-label {
-      font-size: 10px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase;
+      font-size: 11px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase;
       color: var(--muted); margin-bottom: 18px;
     }
     .ag-hero-label span { color: var(--red); }
@@ -161,7 +161,7 @@
     .ag-hero-btns { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     .btn-red {
       display: inline-flex; align-items: center; gap: 9px;
-      font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
       text-decoration: none; color: var(--white); background: var(--red);
       padding: 14px 32px;
       transition: background .22s ease, transform .22s ease;
@@ -169,7 +169,7 @@
     .btn-red:hover { background: #FF4F45; transform: translateY(-2px); }
     .btn-ghost-red {
       display: inline-flex; align-items: center; gap: 9px;
-      font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
       text-decoration: none; color: var(--off-white);
       border: 1.5px solid rgba(255,255,255,.25); padding: 13px 28px;
       transition: border-color .22s, color .22s, transform .22s;
@@ -180,7 +180,7 @@
       display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 2;
     }
     .ag-scroll-indicator span {
-      font-size: 8px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase;
       color: var(--muted-dark); writing-mode: vertical-rl;
     }
     .ag-scroll-line {
@@ -201,7 +201,7 @@
     .ag-section { padding: 100px 80px; border-top: 1px solid var(--border); }
     .ag-section-inner { max-width: 1280px; margin: 0 auto; }
     .ag-sec-label {
-      font-size: 10px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase;
       color: var(--red); margin-bottom: 14px;
     }
     .ag-sec-heading {
@@ -211,7 +211,7 @@
       margin-bottom: 60px;
     }
     .ag-sec-link {
-      font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
       text-decoration: none; color: var(--muted); transition: color .22s;
     }
     .ag-sec-link:hover { color: var(--red); }
@@ -234,11 +234,11 @@
     }
     .album-cover-badge {
       position: absolute; top: 12px; left: 12px;
-      font-size: 8px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
       color: var(--white); background: var(--red); padding: 5px 10px;
     }
     .album-meta {
-      font-size: 10px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+      font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
       color: var(--muted); margin-bottom: 10px;
     }
     .album-title-display {
@@ -270,18 +270,18 @@
     }
     .listen-on { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); }
     .listen-label {
-      font-size: 10px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
       color: var(--muted-dark); margin-bottom: 12px;
     }
     .platform-pills { display: flex; flex-wrap: wrap; gap: 8px; }
     .platform-pill {
-      font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
       color: var(--muted); border: 1px solid var(--border); padding: 7px 14px;
       text-decoration: none; transition: border-color .2s, color .2s;
     }
     .platform-pill:hover { border-color: var(--red); color: var(--white); }
     .singles-label {
-      font-size: 10px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase;
       color: var(--muted-dark); margin-bottom: 24px;
       padding-top: 48px; border-top: 1px solid var(--border);
     }
@@ -326,7 +326,7 @@
       background: linear-gradient(to top, rgba(12,11,11,.95) 0%, transparent 100%);
     }
     .video-tag {
-      font-size: 8px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
       color: var(--white); background: var(--red); padding: 4px 9px;
       display: inline-block; margin-bottom: 8px;
     }
@@ -349,23 +349,23 @@
     }
     .video-thumb-dur {
       position: absolute; top: 10px; right: 10px;
-      font-size: 10px; font-weight: 700; letter-spacing: .06em;
+      font-size: 11px; font-weight: 700; letter-spacing: .06em;
       color: var(--white); background: rgba(0,0,0,.7); padding: 2px 7px;
     }
     .video-thumb-type {
-      font-size: 8px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
       color: var(--white); background: rgba(232,69,60,.8); padding: 3px 8px;
       display: inline-block; margin-bottom: 5px;
     }
     .video-thumb-title { font-size: 12px; font-weight: 600; color: var(--off-white); display: block; }
-    .video-thumb-views { font-size: 10px; color: var(--muted); margin-top: 2px; }
+    .video-thumb-views { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
     /* ══════════════════════════════
        MERCH
     ══════════════════════════════ */
     .merch-section { background: var(--bg); }
     .merch-collection-label {
-      font-size: 10px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
       color: var(--muted-dark); margin-bottom: 28px;
     }
     .merch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -378,7 +378,7 @@
     .merch-card:hover .merch-card-img img { filter: brightness(1); transform: scale(1.04); }
     .merch-badge {
       position: absolute; top: 12px; left: 12px;
-      font-size: 8px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
       color: var(--white); padding: 4px 9px;
     }
     .merch-badge.new    { background: var(--red); }
@@ -387,7 +387,7 @@
     .merch-add-btn {
       position: absolute; bottom: 12px; right: 12px;
       background: var(--red); color: var(--white); border: none; cursor: pointer;
-      padding: 9px 14px; font-size: 9px; font-weight: 700; letter-spacing: .16em;
+      padding: 9px 14px; font-size: 11px; font-weight: 700; letter-spacing: .16em;
       text-transform: uppercase;
       opacity: 0; transform: translateY(6px);
       transition: opacity .25s, transform .25s;
@@ -404,7 +404,7 @@
     .merch-vip-text { font-size: 12px; font-weight: 500; color: var(--muted); }
     .merch-vip-text strong { color: var(--red); }
     .btn-vip-sm {
-      font-size: 9px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
       text-decoration: none; color: var(--red);
       border: 1.5px solid var(--red); padding: 8px 18px; flex-shrink: 0;
       transition: background .22s, color .22s;
@@ -437,7 +437,7 @@
     .tour-city { font-size: 15px; font-weight: 600; color: var(--off-white); }
     .tour-venue { font-size: 11px; font-weight: 400; color: var(--muted); margin-top: 2px; }
     .tour-btn-buy {
-      font-size: 9px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
       color: var(--white); background: var(--red);
       border: none; cursor: pointer; padding: 10px 22px;
       text-decoration: none; display: inline-block;
@@ -445,18 +445,18 @@
     }
     .tour-btn-buy:hover { background: #FF4F45; transform: translateY(-2px); }
     .tour-btn-soldout {
-      font-size: 9px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
       color: var(--muted-dark); border: 1px solid var(--border); padding: 10px 22px;
     }
     .tour-footer-row {
       display: flex; align-items: center; justify-content: space-between; padding: 28px 0 0;
     }
     .tour-more {
-      font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
       color: var(--muted-dark);
     }
     .tour-fanclub-link {
-      font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
       text-decoration: none; color: var(--muted); transition: color .22s;
     }
     .tour-fanclub-link:hover { color: var(--red); }
@@ -479,11 +479,11 @@
     .message-name { font-size: 13px; font-weight: 700; color: var(--white); }
     .message-vip-badge {
       display: inline-block;
-      font-size: 7px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
       color: var(--white); background: var(--red); padding: 2px 7px;
       margin-left: 7px; vertical-align: middle;
     }
-    .message-date { font-size: 10px; font-weight: 400; color: var(--muted-dark); margin-top: 2px; }
+    .message-date { font-size: 11px; font-weight: 400; color: var(--muted-dark); margin-top: 2px; }
     .message-text { font-size: 14px; line-height: 1.72; color: var(--muted); margin-bottom: 14px; }
     .message-img {
       width: 100%; aspect-ratio: 16/9; object-fit: cover;
@@ -502,12 +502,12 @@
     }
     .lock-icon { color: var(--red); }
     .lock-label {
-      font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
       color: var(--muted-dark);
     }
     .lock-desc { font-size: 13px; font-weight: 400; color: var(--muted); line-height: 1.6; }
     .btn-join-vip {
-      font-size: 9px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
       text-decoration: none; color: var(--white); background: var(--red);
       padding: 10px 24px; transition: background .22s;
     }
@@ -517,7 +517,7 @@
       position: sticky; top: 120px;
     }
     .sidebar-label {
-      font-size: 9px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase;
       color: var(--red); margin-bottom: 14px;
     }
     .sidebar-heading {
@@ -557,14 +557,14 @@
     .tier-card.vip { border-color: var(--red); background: rgba(232,69,60,.045); }
     .tier-popular-badge {
       position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
-      font-size: 8px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
       color: var(--white); background: var(--red); padding: 5px 14px;
     }
     .tier-icon { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px; }
     .tier-icon-dot {
       width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--border);
       display: flex; align-items: center; justify-content: center;
-      font-size: 8px; font-weight: 700; letter-spacing: .1em; color: var(--muted-dark);
+      font-size: 11px; font-weight: 700; letter-spacing: .1em; color: var(--muted-dark);
     }
     .tier-card.vip .tier-icon-dot { border-color: var(--red); color: var(--red); background: var(--red-dim); }
     .tier-name {
@@ -587,7 +587,7 @@
     .tier-features li.disabled .feat-check { color: var(--muted-dark); }
     .tier-btn {
       display: block; width: 100%; text-align: center;
-      font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
       text-decoration: none; padding: 14px;
       transition: background .22s, color .22s, transform .22s;
     }
@@ -597,7 +597,7 @@
     .tier-btn-vip:hover { background: #FF4F45; transform: translateY(-2px); }
     .vip-preview-label {
       text-align: center;
-      font-size: 10px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
       color: var(--muted-dark); margin-bottom: 20px;
     }
     .vip-preview-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
@@ -615,7 +615,7 @@
       font-size: 11px; font-weight: 600; color: var(--off-white);
       text-align: center; padding: 0 12px; line-height: 1.4;
     }
-    .vip-preview-sub { font-size: 9px; font-weight: 500; color: var(--muted); text-align: center; }
+    .vip-preview-sub { font-size: 11px; font-weight: 500; color: var(--muted); text-align: center; }
 
     /* ══════════════════════════════
        FOOTER
@@ -629,7 +629,7 @@
       display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: end;
     }
     .newsletter-label {
-      font-size: 10px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase;
       color: var(--red); margin-bottom: 12px;
     }
     .newsletter-heading {
@@ -649,7 +649,7 @@
     .newsletter-input::placeholder { color: var(--muted-dark); }
     .newsletter-input:focus { border-color: var(--red); }
     .newsletter-submit {
-      font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
       color: var(--white); background: var(--red); border: none; cursor: pointer;
       padding: 14px 26px; white-space: nowrap; transition: background .22s;
     }
@@ -673,7 +673,7 @@
       color: var(--muted-dark); line-height: 1.8;
     }
     .footer-col-heading {
-      font-size: 9px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase;
       color: var(--muted-dark); margin-bottom: 20px;
     }
     .footer-col-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
@@ -688,11 +688,11 @@
       padding: 20px 0; border-top: 1px solid var(--border);
     }
     .footer-copy {
-      font-size: 10px; font-weight: 500; letter-spacing: .06em; color: var(--muted-dark);
+      font-size: 11px; font-weight: 500; letter-spacing: .06em; color: var(--muted-dark);
     }
     .footer-legal { display: flex; gap: 20px; }
     .footer-legal a {
-      font-size: 10px; font-weight: 500; color: var(--muted-dark); text-decoration: none;
+      font-size: 11px; font-weight: 500; color: var(--muted-dark); text-decoration: none;
       transition: color .2s;
     }
     .footer-legal a:hover { color: var(--muted); }

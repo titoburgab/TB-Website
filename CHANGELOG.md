@@ -10,10 +10,13 @@
 - The Mariachi card image is a lighter JPEG (about 0.4 MB instead of 3.8 MB), so the Motion page loads faster. The original PNG was moved to your Downloads folder.
 - The Mariachi video was compressed from 12.9 MB to 6.5 MB with no visible loss in quality, so it starts playing sooner. The original file is still in your Downloads folder.
 - On the new page, the small sidebar labels and tags are lighter so they are easier to read.
-- Small text across the site (labels, tags, nav, timecodes, counters) was 7–10px and is now at least 11px, so it is easier to read. The deck mockup on the AMYG page was left alone so its layout does not change.
+- Small text across the site (labels, tags, nav, timecodes, counters) was 7–10px and is now at least 11px, so it is easier to read.
+- Dim gray text across the site (counters, footer text, labels, card numbers, tags) was too dark to read easily. It is now lighter, and the orange card numbers on the five category pages are brighter. Measured on every page, the number of low-contrast text items dropped from 559 to 86. The rest are inside the NBCalories and NBC4 case studies' own color schemes and were left as designed.
+- The AMYG page now follows the same 11px minimum for small text, and its faintest white text is easier to read.
 
 **Fixed**
 - On phones, the header on the five category pages (UX & UI, Web, Motion, Brand, AI) overflowed and cut off the Brand and AI links. The header now wraps so the nav sits on its own row and every link shows.
+- The Bulla page no longer overflows sideways on phones (its divider lines were wider than the screen).
 
 **Removed**
 - The unused "Protection Bypass for Automation" secret on the Vercel project was revoked. It was only created by the CLI setup and the public site did not use it.
