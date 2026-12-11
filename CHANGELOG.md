@@ -8,6 +8,7 @@
 **Changed**
 - The Mariachi is the first card on the Motion & Broadcast page. The other nine projects moved down and were renumbered, the project count now reads 10, and the "NN / 09" counters on their pages now read "NN / 10".
 - The Mariachi card image is a lighter JPEG (about 0.4 MB instead of 3.8 MB), so the Motion page loads faster. The original PNG was moved to your Downloads folder.
+- The Mariachi video was compressed from 12.9 MB to 6.5 MB with no visible loss in quality, so it starts playing sooner. The original file is still in your Downloads folder.
 - On the new page, the small sidebar labels and tags are lighter so they are easier to read.
 
 ## 2026-11-11
