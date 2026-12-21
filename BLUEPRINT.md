@@ -1,51 +1,51 @@
 # BLUEPRINT: TB_Webside (titoburga.app portfolio site)
 
-_Last updated: 2026-12-11 (second checkpoint)_
+_Last updated: 2026-12-21_
 
 ## 1. Working on
-Maintain the portfolio site at **titoburga.app** (static HTML on Vercel project `tb-website`, auto-deployed from GitHub `main`). This session added a new Motion & Broadcast project, **The Mariachi** (an AI-generated video), then cleaned up site-wide legibility: text under 11px, low-contrast gray text, a phone overflow on Bulla, and small AMYG text. Vercel/git housekeeping was also done. All of it is committed, pushed and live; nothing is mid-flight.
+Maintain the portfolio site at **titoburga.app** (static HTML on Vercel project `tb-website`, auto-deployed from GitHub `main`). The latest work turned the Global Gate Consulting Web Design page into a full case study (website + trade-compliance platform), now that the client project is finished, so the portfolio shows the whole scope and not only the website. It is committed, pushed and live; nothing is mid-flight.
 
 ## 2. Where we are
 - Done:
-  - **The Mariachi project is live** (tested: requested from Vercel's edge, all 4 URLs returned 200; user confirmed they can see the site at https://www.titoburga.app/). Card 01 on `work-motion.html`, own page `project-mariachi.html`, same custom video player as Juntos Podemos. (tested)
-  - **Renumbering** for the new first card: grid numbers 01-10, count "10 Projects", topbar counter on the 9 older motion pages "NN / 09" to "NN+1 / 10". (tested)
-  - **Card image** 0.4 MB JPEG (was 3.8 MB PNG); **video** compressed 12.9 MB to 6.5 MB (H.264 CRF 25, 1280x720, 34 s, AAC 128k, faststart); frame compared, playback tested. (tested)
-  - **Small text**: every `font-size` under 11px raised to 11px in all live HTML files, including `project-amyg.html` (done in a second pass; badges checked in screenshots: NEW, VIP, Most Popular, Official all fit). 0 declarations under 11px remain in live pages. (tested: grep + screenshots)
-  - **Mobile header fix** on the 5 `work-*` pages (topbar wraps, nav on its own row at max-width 600px). Overflow 51px to 0. (tested)
-  - **Contrast pass**: shared `--dim` gray `#555` changed to `#8a8a8a` (about 4.9:1 on #1C1C1C, 4.7:1 on #202020) in all pages that define it (including the 5 `work-*` pages and `resume.html`, which use aligned spacing `--dim:      #555;`); home page `--muted-dark` `#444444` to `#8a8a8a`; `.proj-num` card numbers on the 5 category pages `rgba(239,144,0,.5)` to `.85`; `.topbar-counter` `#555` to `#8a8a8a` on bulla/nbc4/nbcalories; bulla label `rgba(56,56,56,0.6)` to `0.78`; AMYG `--muted-dark` `rgba(255,255,255,0.26)` to `0.55`. Measured with a computed-contrast script over all 98 pages at 1440px: failing text elements 559 to 86, pages with failures 49 to 5. (tested)
-  - **Bulla phone overflow fixed**: `.divider-line` `width: 404px` changed to `width: min(404px, 100%)`. Overflow check on all 98 pages at 1440px and 390px: none overflow. (tested)
-  - **Vercel bypass secret revoked** (0 left); **resume PDF** `Tito-Burga-Resume.pdf` git-ignored (kept private). (tested)
-  - Everything committed and pushed: `af655ba`, `cf64e4a`, `e8bbd43`, `7fc630e`, `9888cc2` (BLUEPRINT), `23248c4` (contrast, Bulla, AMYG, CHANGELOG). `git status` clean, 0 commits ahead of `origin/main` at the time of this checkpoint.
-  - titoburga.app loads on the user's Mac (user confirmed), so the old DNS-filter problem is resolved.
+  - **Global Gate case study is live** at `project-global-gate-website.html`, commit `cd112b7`, pushed. (tested: the page, `project-global-gate.html` and `ggHomeFull.jpg` returned 200 from Vercel, and the new headline is in the served HTML)
+  - Layout at 1440px and 390px: no sideways overflow, screenshot image loads. (tested with screenshots, before the headline tag change below)
+  - Headline changed from `<p>` to `<h2>` after the design hook flagged tight leading. (in the live HTML; appearance untested, no new screenshot)
+  - Scrolling inside the screenshot frame, keyboard focus and the page's links were not tried by hand. (untested)
+  - Earlier work (The Mariachi, 11px minimum text, contrast pass, Bulla and AMYG fixes) is committed and live; see Changes.
 - In progress: nothing.
-- Next step: nothing required. Only optional, low-priority items remain:
-  1. 86 text elements still fail contrast, all inside client case studies' own palettes: `project-nbcalories.html` (54; white on cyan, cyan on white), `project-nbc4.html` (23; light theme), `project-bulla.html` (7), `index.html` (1), `project-amyg.html` (1). Left as designed because fixing them would change the client designs. Needs a design decision per page.
-  2. The impeccable hook still reports design opinions on `project-amyg.html` (colored glow shadow, small uppercase label above the hero headline). Not bugs; left as the page's own style.
+- Next step: nothing required. Optional, offered to the user and not yet answered:
+  1. Update the Global Gate thumbnail `ggWebCard.png` (home page and Web Design grid, dated 2026-11-11, before launch) from the new homepage screenshot.
+  2. Add screenshots of the tariff calculator / document review (no customer data) to the case study, if the user supplies them.
+- Older optional items:
+  1. 86 text elements still fail contrast inside client case studies' own palettes (`project-nbcalories.html` 54, `project-nbc4.html` 23, `project-bulla.html` 7, `index.html` 1, `project-amyg.html` 1). Needs a design decision per page.
+  2. The impeccable hook still reports design opinions on `project-amyg.html`. Left as the page's own style.
 - To check / report back:
+  - **Client name:** the source document calls the client only "a U.S. trade consulting firm". The page names Global Gate Consulting (the site already did). The user was asked twice whether they are cleared to name the client with the stack, automations and process; they chose option "1" (placement) without answering the name, then said "commit and push". Never explicitly confirmed.
   - If the user adds another motion project, repeat the renumbering (see Lessons: "Adding a project to a category").
-  - The progress-bar orange glow in the video player was flagged by the hook as a "glow shadow"; left standing because it is the shared player pattern on every motion page.
-  - `BLUEPRINT.md` itself was edited after the last push, so it shows as uncommitted until the user decides to commit it.
+  - `BLUEPRINT.md` was updated after the last push, so it shows as uncommitted until the user commits it.
+  - Untracked and deliberately not committed: `Documents/` and `brand_assets/global-gate-website/globalgateconsulting.com_.png` (anything committed gets published).
 
 ## 3. Files in use
-- `project-mariachi.html`: The Mariachi project page, copied from `project-juntos.html` (new; has a `readyState` guard so the duration label does not stay 0:00)
-- `brand_assets/The-Mariachi/The-Mariachi.mp4` and `.jpg`: compressed video and card/poster (new). Originals: `~/Downloads/The-Mariachi.mp4` (12.9 MB video) and `~/Downloads/The-Mariachi-original.png` (3.8 MB PNG).
-- `work-motion.html`: Motion & Broadcast grid; new card 01, numbering, count, mobile header fix, card-number contrast (changed)
-- The 9 older motion pages (`project-hyperlocal`, `-luis`, `-trust`, `-vegas-underwater`, `-first-alert`, `-8newsnow-5p`, `-before-sunrise`, `-all-access`, `-juntos`): topbar counter changed
-- `work-ux-ui.html`, `work-web-design.html`, `work-brand.html`, `work-ai-automation.html`: mobile header wrap fix, `--dim` and card-number contrast (changed)
-- `index.html`: `--muted-dark` lightened (changed)
-- `project-bulla.html`: divider width cap (phone overflow), label and counter contrast (changed)
-- `project-amyg.html`: all sub-11px text raised to 11px, `--muted-dark` alpha raised (changed)
-- `project-nbc4.html`, `project-nbcalories.html`: top-bar counter gray only (changed)
-- About 44 live pages: `--dim` color and 11px font sizes (changed)
-- `CHANGELOG.md`: 2026-12-11 entry covering all of the above (changed)
-- `.gitignore`: also ignores `Tito-Burga-Resume.pdf` (changed)
-- `Tito-Burga-Resume.pdf`: user's local resume, git-ignored (not changed)
+- `project-global-gate-website.html`: Global Gate case study: sidebar layout, scrollable homepage screenshot, article sections (changed 2026-12-21)
+- `project-global-gate.html`: style guide / design system page; sidebar now links to the case study (changed)
+- `brand_assets/global-gate-website/ggHomeFull.jpg`: 1440x7615, 1.6 MB homepage screenshot used by the case study (new, committed)
+- `brand_assets/global-gate-website/globalgateconsulting.com_.png`: user's 12 MB original, 2742x14500 (untracked, keep unpublished)
+- `brand_assets/global-gate-website/ggWebCard.png`: thumbnail on `index.html` and `work-web-design.html` (not changed)
+- `brand_assets/global-gate-website/ggWebPage.png`: old page image, no longer used by any page (checked with grep; kept, not deleted)
+- `Documents/case-study-2026-12-21.md` and `.pdf`: source text for the case study (untracked, keep unpublished)
+- `CHANGELOG.md`: 2026-12-21 entry added (changed, committed)
+- `project-mariachi.html`, `work-motion.html`: The Mariachi page and Motion grid (not changed this session)
 - `serve.mjs`, `screenshot.mjs`: local server (port 3000 hardcoded) and screenshot script (not changed)
-- `package.json`, `package-lock.json`, `.vercel/repo.json`, `.env.local`: Vercel CLI setup from 2026-11-13 (not changed; `.env.local` holds a token, never copy it anywhere)
-- `inactive/`: unused CMG and News Radio pages (not changed)
-- `CLAUDE.md`: project rules (not changed; already points to this file)
+- `.env.local`: Vercel CLI token file, never copy it anywhere (not changed)
+- `CLAUDE.md`: project rules, already points to this file (not changed)
 
 ## 4. Changes
+### 2026-12-21
+- Rewrote `project-global-gate-website.html` as the full case study from `Documents/case-study-2026-12-21.md` (challenge, what was built, complexity, automations, numbers, process, outcome, lessons; role, timeline, stack in the sidebar). User chose this over a new page with an AI Automation card. Wording kept; only the first line of "The challenge" now names Global Gate.
+- Added `ggHomeFull.jpg` (compressed from the user's screenshot with `sips`), shown in a fixed-height scroll frame with `tabindex="0"`.
+- `project-global-gate.html`: added a "Case study" link. `CHANGELOG.md`: 2026-12-21 entry.
+- No separate design doc or plan file was written for this one-page change. Commit `cd112b7`, pushed.
+
 ### 2026-12-11
 - Added The Mariachi: `project-mariachi.html`, `brand_assets/The-Mariachi/` (video + JPEG). User supplied the video and PNG; copy was written from what the user said (wrote script, generated prompts and characters, edited; made with Higgsfield Seedance 2.5) plus what is visible in the frame. Role shown as Writer, Prompt Designer, Character Design, Video Editor. Editing software is not listed because the user did not name it.
 - `work-motion.html`: new first card, renumbered cards to 01-10, count 09 to 10. Topbar counters on the 9 older motion pages changed to NN / 10.
@@ -69,6 +69,8 @@ Maintain the portfolio site at **titoburga.app** (static HTML on Vercel project 
 - No site/HTML code changed. Nothing committed or pushed.
 
 ## 5. Failures
+- [resolved] Case study build script failed with `TypeError: expected str, bytes or os.PathLike object, not function`: a helper function `p()` overwrote the file-path variable `p`. Renamed the variable to `path` and reran; nothing had been written by the failed run.
+- [resolved] Design hook `tight-leading` on the case study headline (line-height 1.25 on a `<p>`): changed the element to `<h2>`, kept the spacing.
 - [open, deliberate] 86 text elements still fail contrast inside client case studies' own palettes (`project-nbcalories.html` 54, `project-nbc4.html` 23, `project-bulla.html` 7, `index.html` 1, `project-amyg.html` 1). Not fixed to avoid changing client designs.
 - [resolved] Low-contrast gray (`--dim` `#555`, about 2.3:1) on about 44 pages: changed to `#8a8a8a` plus related fixes; 559 failing elements to 86 (see Changes).
 - [resolved] `project-bulla.html` overflowed horizontally by 7px at 390px: `.divider-line` was a fixed 404px; now `min(404px, 100%)`.
@@ -91,6 +93,20 @@ Maintain the portfolio site at **titoburga.app** (static HTML on Vercel project 
 - [resolved] `curl` to DoH endpoints failed (exit 60 / 302 page): network is intercepting HTTPS; used `--resolve` to Vercel's IP instead.
 
 ## 6. Lessons
+### Don't reuse short variable names in one-off build scripts (2026-12-21)
+- Tried: a Python script that rewrote a page, with `p` for the file path and later `def p(t)` for a paragraph helper.
+- Error / symptom: `TypeError: expected str, bytes or os.PathLike object, not function` at `open(p,'w')`; the second file was not edited either.
+- Cause: the function replaced the variable.
+- Fix: renamed to `path`.
+- Next time: descriptive names for paths; after a failed script, check `git diff --stat` before rerunning.
+
+### Very tall screenshots on a project page (2026-12-21)
+- Tried: using a 2742x14500, 12 MB full-page screenshot.
+- Error / symptom: none; too heavy and too tall to place inline.
+- Cause: full-page capture at 2x.
+- Fix: `sips -s format jpeg -s formatOptions 78 --resampleWidth 1440 in.png --out out.jpg` (12 MB to 1.6 MB), shown in a `.shot-frame` with `overflow-y: auto`. Commit only the compressed copy.
+- Next time: same recipe.
+
 ### Measure contrast with a script, not by eye or by hook (2026-12-11)
 - Tried: fixing the `#555` gray after the impeccable hook flagged about 20 pages.
 - Error / symptom: the hook only shows the first few lines per file; a first sed missed pages whose CSS was spaced differently.
