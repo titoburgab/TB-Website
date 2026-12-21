@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Global Gate Consulting — Web Design — Tito Burga</title>
+  <title>Global Gate Consulting — Case Study — Tito Burga</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -52,8 +52,34 @@
     .footer-contact a { font-size: 11px; color: var(--muted); text-decoration: none; transition: color .2s; }
     .footer-contact a:hover { color: var(--accent); }
 
+    /* ── CASE STUDY ── */
+    .proj-content-grid { grid-template-columns: minmax(0,1fr) 300px; }
+    .proj-headline { font-size: clamp(22px, 3vw, 32px); font-weight: 700; line-height: 1.25; letter-spacing: -.02em; max-width: 24em; margin-bottom: 48px; text-wrap: balance; }
+    .shot-frame { height: min(72vh, 680px); overflow-y: auto; background: #0a0a0a; padding: 24px; border: 1px solid var(--line); }
+    .shot-frame:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .shot-frame img { display: block; width: 100%; height: auto; }
+    .shot-note { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--muted); margin-top: 12px; }
+    .case a, .shot-note a, .sidebar-value a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(239,144,0,.35); transition: border-color .2s; }
+    .case a:hover, .shot-note a:hover, .sidebar-value a:hover { border-color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    a:active { opacity: .7; }
+    .case { font-size: 15px; line-height: 1.8; color: #b4b4b4; }
+    .case section { margin-top: 64px; max-width: 68ch; }
+    .case h2 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 34px; line-height: 1; letter-spacing: .03em; color: var(--white); margin-bottom: 20px; }
+    .case p + p, .case ul + p, .case dl + p { margin-top: 16px; }
+    .case strong, .case dt { color: var(--white); font-weight: 700; }
+    .case ul { padding-left: 18px; margin-top: 16px; }
+    .case li + li { margin-top: 10px; }
+    .case li::marker { color: var(--accent); }
+    .case dl { margin-top: 16px; border-top: 1px solid var(--line); }
+    .case dl div { display: grid; grid-template-columns: 200px 1fr; gap: 8px 24px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 32px 24px; }
+    .stats b { display: block; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 52px; line-height: 1; color: var(--accent); }
+    .stats span { display: block; font-size: 13px; line-height: 1.5; margin-top: 6px; }
+    .cta { border-top: 1px solid var(--line); padding-top: 32px; color: var(--white); }
+
     @media (max-width: 900px) {
-      .proj-content-grid { grid-template-columns: 1fr; gap: 40px; }
+      .proj-content-grid { grid-template-columns: minmax(0,1fr); gap: 56px; }
       .proj-info-col { position: static; top: auto; }
       .proj-artwork-col { padding: 32px 16px; }
     }
@@ -61,6 +87,9 @@
       .proj-wrap { padding: 48px 24px 64px; }
       .topbar, .proj-nav, .page-footer { padding-left: 20px; padding-right: 20px; }
       .page-footer { flex-direction: column; gap: 12px; text-align: center; }
+      .case dl div { grid-template-columns: 1fr; }
+      .shot-frame { padding: 10px; height: 60vh; }
+      .footer-contact { flex-direction: column; gap: 8px; }
     }
   </style>
 </head>
@@ -77,49 +106,121 @@
 
 <div class="proj-wrap">
   <div class="proj-meta-row">
-    <span class="proj-cat-tag">Web Design</span>
+    <span class="proj-cat-tag">Case Study</span>
   </div>
-  <div class="proj-title">Global Gate Consulting</div>
-  <div class="proj-client">International Trade Consulting · Marketing Website</div>
+  <h1 class="proj-title">Global Gate Consulting</h1>
+  <div class="proj-client">International Trade Consulting · Website &amp; Platform</div>
+  <h2 class="proj-headline">From brochure site to trade-compliance platform in eight weeks</h2>
 
   <div class="proj-divider"></div>
 
   <div class="proj-content-grid">
-    <div class="proj-artwork-col">
-      <img class="proj-artwork-img" src="brand_assets/global-gate-website/ggWebPage.png" alt="Global Gate Consulting website — Import Smarter. Trade with Confidence." />
-    </div>
-    <div class="proj-info-col">
-      <div class="proj-desc">
-        <p>The live website for Global Gate Consulting, a firm that helps businesses import with confidence. The design applies the brand's navy and orange palette and Montserrat typography to a clear, trust-first layout.</p>
-        <p>The hero leads with a single promise, "Import Smarter. Trade with Confidence.", next to a live-style tariff estimate that shows the value of the product at a glance. Three cards then route visitors to Tariff Intelligence, Import Ready, and Expert Connect.</p>
-        <p>The site is bilingual (English and Spanish) and keeps a clear "Talk to an Expert" action in view across the page.</p>
+    <main>
+      <div class="shot-frame" tabindex="0" role="region" aria-label="Full homepage screenshot, scrollable">
+        <img src="brand_assets/global-gate-website/ggHomeFull.jpg" width="1440" height="7615" alt="Global Gate Consulting homepage: tariff estimate hero, the three tools, plans, testimonials and blog" />
+      </div>
+      <div class="shot-note"><span>Scroll inside the frame to see the whole homepage.</span><a href="brand_assets/global-gate-website/ggHomeFull.jpg" target="_blank" rel="noopener">Open full image</a></div>
+      <div class="case">
+        <section>
+          <h2>The challenge</h2>
+          <p>Global Gate Consulting is a U.S. trade consulting firm working in customs, warehousing, import/export, FDA and alcohol-industry services.</p>
+          <p>The firm had an aging WordPress site built on a page builder. It wanted two things: a clear new website, and paid online tools that help importers answer expensive questions. <em>What will this shipment cost me in duties? Are my documents ready for customs?</em></p>
+          <p>A wrong answer costs a customer real money, so “mostly right” was not good enough.</p>
+        </section>
+        <section>
+          <h2>What I built</h2>
+          <p><strong>The website.</strong> A hand-coded theme with no page builder: service pages with their own booking calendars, a blog, legal pages, newsletter sign-up and a new brand system. It went live about two weeks after the project started.</p>
+          <p><strong>The platform,</strong> in English and Spanish:</p>
+          <ul>
+            <li><strong>Tariff calculator.</strong> Base duty rates, government fees, trade-agreement programs and the layered additional tariffs that change by product, country and date.</li>
+            <li><strong>AI document review.</strong> Customers upload invoices, packing lists or spreadsheets and get a report of what is missing or inconsistent, plus a draft email to their supplier.</li>
+            <li><strong>Accounts and billing.</strong> Free and paid plans, usage limits, team members with privacy between them, and self-service subscriptions.</li>
+            <li><strong>Support layer.</strong> In-dashboard AI assistants, a website chatbot, expert requests, regulatory alerts and a screen for the client’s team.</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Why it was complex</h2>
+          <p><strong>Tariffs are rules on top of rules.</strong> One product can be subject to several measures at once, each with its own product list, country list, start date and exceptions. I built them as separate modules from official government text, each with its own tests. Where the calculator could not compute a duty reliably, it said so instead of guessing.</p>
+          <p><strong>Real documents are messy.</strong> A single PDF can hold four invoices. A country of origin can appear as a name, a code or not at all. The review was improved in stages against real examples, and its wording never tells a customer they are “approved.”</p>
+          <p><strong>AI needs guardrails.</strong> The AI reads documents. Checks written in code and careful wording decide what the customer is told. When something is unclear, the answer is “please confirm.”</p>
+          <p><strong>It had to fit what existed.</strong> WordPress on shared hosting, a separate database and server functions, payments and the client’s email, all working together without disturbing other sites on the same account.</p>
+        </section>
+        <section>
+          <h2>Automations</h2>
+          <dl>
+            <div><dt>Official-source monitoring</dt><dd>A weekly check compares government publications, tariff releases and fee tables with what the calculator uses, and lists what a person needs to review.</dd></div>
+            <div><dt>Data retention</dt><dd>Scheduled jobs delete uploaded files and expired data on time.</dd></div>
+            <div><dt>Email queue</dt><dd>Account, team and alert emails are queued and sent automatically.</dd></div>
+            <div><dt>Subscription handling</dt><dd>Payment events update plans and notify the team, including refunds and disputes.</dd></div>
+            <div><dt>Alert publishing</dt><dd>Approved regulatory alerts are published to members and emailed.</dd></div>
+            <div><dt>Website analytics</dt><dd>A weekly report separates real visitors from bot traffic and flags security issues.</dd></div>
+          </dl>
+          <p>The monitoring deliberately stops short of changing data. It finds the change; a person decides what it means.</p>
+        </section>
+        <section>
+          <h2>By the numbers</h2>
+          <div class="stats">
+            <div><b>~8</b><span>weeks from first commit to launch</span></div>
+            <div><b>380+</b><span>commits</span></div>
+            <div><b>29</b><span>database migrations</span></div>
+            <div><b>12</b><span>server functions</span></div>
+            <div><b>90+</b><span>automated test files</span></div>
+            <div><b>2</b><span>languages</span></div>
+          </div>
+        </section>
+        <section>
+          <h2>How I worked</h2>
+          <p>I used an AI coding agent (Claude Code) inside a structure I call <strong>Workflows, Agent, Tools</strong>:</p>
+          <dl>
+            <div><dt>Workflows</dt><dd>Plain-language procedures: what happens and why.</dd></div>
+            <div><dt>Agent</dt><dd>Plans, makes judgment calls and reports back.</dd></div>
+            <div><dt>Tools</dt><dd>Small scripts that each do one job the same way every time.</dd></div>
+          </dl>
+          <p>Changes to the client’s live systems needed explicit approval, risky ones started with a backup, and new features were tried on a staging site first. The speed came from AI; the reliability came from the process around it.</p>
+        </section>
+        <section>
+          <h2>Outcome</h2>
+          <p>The website and platform launched on December 14, 2026, with live payments tested end to end. Work since launch has been about keeping it correct: tariff updates, client requests and monitoring.</p>
+        </section>
+        <section>
+          <h2>What I learned</h2>
+          <ul>
+            <li>In a regulated field, honest limits are a feature. “We can’t calculate this” builds more trust than a confident wrong number.</li>
+            <li>Read the official text. Summaries are not sources.</li>
+            <li>The client is the domain expert. Short, specific questions got better answers than long documents.</li>
+          </ul>
+        </section>
+        <section class="cta">
+          <p>Have a process that lives in spreadsheets, PDFs and someone’s memory? <a href="mailto:titoburgab@gmail.com">Let’s talk</a>.</p>
+        </section>
+      </div>
+    </main>
+    <aside class="proj-info-col">
+      <div class="sidebar-block">
+        <div class="sidebar-label">My role</div>
+        <div class="sidebar-value">Design, development, integrations, deployment and support</div>
       </div>
       <div class="sidebar-block">
-        <div class="sidebar-label">Role</div>
-        <div class="sidebar-value">Web Designer</div>
+        <div class="sidebar-label">Timeline</div>
+        <div class="sidebar-value">Late October to mid-December 2026</div>
       </div>
       <div class="sidebar-block">
-        <div class="sidebar-label">Type</div>
-        <div class="sidebar-value">Marketing Website · Trade Consulting</div>
+        <div class="sidebar-label">Stack</div>
+        <div class="sidebar-value">Custom WordPress theme<br>Supabase (Postgres, Edge Functions, Storage)<br>Claude API<br>Stripe<br>Zoho</div>
       </div>
       <div class="sidebar-block">
-        <div class="sidebar-label">Deliverables</div>
-        <div class="sidebar-tags">
-          <span class="sidebar-tag">Web Design</span>
-          <span class="sidebar-tag">Responsive Layout</span>
-          <span class="sidebar-tag">Bilingual EN / ES</span>
-          <span class="sidebar-tag">Brand System Integration</span>
-        </div>
+        <div class="sidebar-label">Languages</div>
+        <div class="sidebar-value">English and Spanish</div>
       </div>
       <div class="sidebar-block">
-        <div class="sidebar-label">Live Site</div>
+        <div class="sidebar-label">Live site</div>
         <div class="sidebar-value"><a href="https://globalgateconsulting.com" target="_blank" rel="noopener">globalgateconsulting.com ↗</a></div>
       </div>
       <div class="sidebar-block">
-        <div class="sidebar-label">Category</div>
-        <div class="sidebar-value">Web Design</div>
+        <div class="sidebar-label">Related work</div>
+        <div class="sidebar-value"><a href="project-global-gate.html">Style guide and design system</a></div>
       </div>
-    </div>
+    </aside>
   </div>
 </div>
 

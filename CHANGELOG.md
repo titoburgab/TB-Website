@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-21
+
+**Changed**
+- The Global Gate Consulting Web Design page is now a full case study of the website and platform, with a scrollable screenshot of the new homepage. The style guide page links to it.
+
 ## 2026-12-11
 
 **Added**
