@@ -1,45 +1,51 @@
 # BLUEPRINT: TB_Webside (titoburga.app portfolio site)
 
-_Last updated: 2026-12-21_
+_Last updated: 2026-12-23_
 
 ## 1. Working on
-Maintain the portfolio site at **titoburga.app** (static HTML on Vercel project `tb-website`, auto-deployed from GitHub `main`). The latest work turned the Global Gate Consulting Web Design page into a full case study (website + trade-compliance platform), now that the client project is finished, so the portfolio shows the whole scope and not only the website. It is committed, pushed and live; nothing is mid-flight.
+Maintain the portfolio site at **titoburga.app** (static HTML on Vercel project `tb-website`, auto-deployed from GitHub `main`). The latest work added the user's AI engineering role to the resume and landing page and featured The Mariachi on the landing page, so the site presents them as an AI engineer as well as a designer. All site changes are committed, pushed and live.
 
 ## 2. Where we are
-- Done:
-  - **Global Gate case study is live** at `project-global-gate-website.html`, commit `cd112b7`, pushed. (tested: the page, `project-global-gate.html` and `ggHomeFull.jpg` returned 200 from Vercel, and the new headline is in the served HTML)
-  - Layout at 1440px and 390px: no sideways overflow, screenshot image loads. (tested with screenshots, before the headline tag change below)
-  - Headline changed from `<p>` to `<h2>` after the design hook flagged tight leading. (in the live HTML; appearance untested, no new screenshot)
-  - Scrolling inside the screenshot frame, keyboard focus and the page's links were not tried by hand. (untested)
-  - Earlier work (The Mariachi, 11px minimum text, contrast pass, Bulla and AMYG fixes) is committed and live; see Changes.
+- Done (2026-12-23; "live" means the served HTML was checked after the push):
+  - **Resume:** "2026 · AI Engineer · Astra-11" at the top of Experience; role line is "Designer · Creative Director · AI Engineer"; more space in the phone top bar. (tested: desktop and phone screenshots, live)
+  - **Landing page hero:** "Brand Identity, Broadcast & AI Engineering". (tested: 1440px and 390px, live)
+  - **Landing page strip:** "AI Automation" added to both halves. (live in HTML; appearance untested)
+  - **Tab title:** "Tito Burga — Creative Director & AI Engineer". (tested, live)
+  - **Phone stats** ("Years", "Projects"): white with a dark shadow. (tested: screenshots at 390px and 320px, live in HTML)
+  - **Landing page featured project:** The Mariachi replaces Cuatro. (tested: card screenshots at 1440px and 390px, live, image returns 200; the link was not clicked, untested)
+- Done earlier: Global Gate case study live (`cd112b7`); The Mariachi page, 11px minimum text, contrast pass, Bulla and AMYG fixes; see Changes.
 - In progress: nothing.
-- Next step: nothing required. Optional, offered to the user and not yet answered:
-  1. Update the Global Gate thumbnail `ggWebCard.png` (home page and Web Design grid, dated 2026-11-11, before launch) from the new homepage screenshot.
-  2. Add screenshots of the tariff calculator / document review (no customer data) to the case study, if the user supplies them.
-- Older optional items:
-  1. 86 text elements still fail contrast inside client case studies' own palettes (`project-nbcalories.html` 54, `project-nbc4.html` 23, `project-bulla.html` 7, `index.html` 1, `project-amyg.html` 1). Needs a design decision per page.
-  2. The impeccable hook still reports design opinions on `project-amyg.html`. Left as the page's own style.
+- Next step: nothing required. The user decides whether to commit this `BLUEPRINT.md` update.
 - To check / report back:
-  - **Client name:** the source document calls the client only "a U.S. trade consulting firm". The page names Global Gate Consulting (the site already did). The user was asked twice whether they are cleared to name the client with the stack, automations and process; they chose option "1" (placement) without answering the name, then said "commit and push". Never explicitly confirmed.
+  - `Tito-Burga-Resume.pdf` (local, git-ignored) was rebuilt on 2026-12-23 from `resume.html` with the new role. (tested: read the PDF)
+  - Contrast fixes on the four case studies and the `CHANGELOG.md` entry are **uncommitted**, waiting for "commit and push".
+  - Design hook flagged 10 items on `index.html` (glow shadows, cramped padding, wide tracking, label above heading, 5 more not reviewed). Existing design, left standing, nothing suppressed; user was told and did not ask for a review.
+  - **Client name (Global Gate):** settled 2026-12-23. Asked about clearance, the user answered "Call it Global Gate Consulting project"; the name stays. User also approved the case study colors.
   - If the user adds another motion project, repeat the renumbering (see Lessons: "Adding a project to a category").
-  - `BLUEPRINT.md` was updated after the last push, so it shows as uncommitted until the user commits it.
   - Untracked and deliberately not committed: `Documents/` and `brand_assets/global-gate-website/globalgateconsulting.com_.png` (anything committed gets published).
+- Older optional items:
+  1. Update the Global Gate thumbnail `ggWebCard.png` from the new homepage screenshot.
+  2. Add screenshots of the tariff calculator / document review (no customer data) to the case study, if the user supplies them.
+  3. Contrast: fixed on 2026-12-23 (uncommitted). The audit still reports NBC4 persona text (false positive: it sits on a blue gradient the script can't read) and decorative text on `index.html`.
+  4. The impeccable hook still reports design opinions on `project-amyg.html`. Left as the page's own style.
 
 ## 3. Files in use
-- `project-global-gate-website.html`: Global Gate case study: sidebar layout, scrollable homepage screenshot, article sections (changed 2026-12-21)
-- `project-global-gate.html`: style guide / design system page; sidebar now links to the case study (changed)
-- `brand_assets/global-gate-website/ggHomeFull.jpg`: 1440x7615, 1.6 MB homepage screenshot used by the case study (new, committed)
-- `brand_assets/global-gate-website/globalgateconsulting.com_.png`: user's 12 MB original, 2742x14500 (untracked, keep unpublished)
-- `brand_assets/global-gate-website/ggWebCard.png`: thumbnail on `index.html` and `work-web-design.html` (not changed)
-- `brand_assets/global-gate-website/ggWebPage.png`: old page image, no longer used by any page (checked with grep; kept, not deleted)
-- `Documents/case-study-2026-12-21.md` and `.pdf`: source text for the case study (untracked, keep unpublished)
-- `CHANGELOG.md`: 2026-12-21 entry added (changed, committed)
-- `project-mariachi.html`, `work-motion.html`: The Mariachi page and Motion grid (not changed this session)
-- `serve.mjs`, `screenshot.mjs`: local server (port 3000 hardcoded) and screenshot script (not changed)
+- `index.html`: landing page: hero, scrolling strip, featured projects, tab title (changed 2026-12-23)
+- `resume.html`: resume page (changed 2026-12-23)
+- `project-mariachi.html`, `brand_assets/The-Mariachi/`: project page and image now featured on the landing page (not changed)
+- `project-cuatro.html`: no longer featured on the landing page; page itself untouched
+- `project-global-gate-website.html`, `project-global-gate.html`: Global Gate case study and style guide (not changed)
+- `serve.mjs`, `screenshot.mjs`: local server (port 3000 hardcoded) and screenshot script, 1440px only (not changed)
 - `.env.local`: Vercel CLI token file, never copy it anywhere (not changed)
 - `CLAUDE.md`: project rules, already points to this file (not changed)
 
 ## 4. Changes
+### 2026-12-23
+- Contrast (uncommitted): appended a "readability" CSS block to `project-nbcalories.html`, `project-nbc4.html`, `project-bulla.html`, `project-amyg.html` (dark text on bright fills, deeper text colors, darker NBC4 persona gradient, AMYG `--red-fill: #cc342c`). Added the `CHANGELOG.md` entry and rebuilt the resume PDF.
+- `resume.html`: added AI Engineer / Astra-11 (2026) to Experience (`175158c`); added "AI Engineer" to the role line, placed last at the user's request, with `&nbsp;` inside each title; phone top bar spacing in the 640px query plus a 340px query (`2cd457e`).
+- `index.html`: hero second line and "AI Automation" in the strip (`3288c6e`); tab title and brighter phone stat labels (`f000688`); The Mariachi replaces Cuatro as featured project 01, tag "Motion & Broadcast", `object-position: 55% 75%` (`23b8db0`).
+- All five commits pushed on the user's "commit and push"; each checked on the live site with `curl --resolve`.
+
 ### 2026-12-21
 - Rewrote `project-global-gate-website.html` as the full case study from `Documents/case-study-2026-12-21.md` (challenge, what was built, complexity, automations, numbers, process, outcome, lessons; role, timeline, stack in the sidebar). User chose this over a new page with an AI Automation card. Wording kept; only the first line of "The challenge" now names Global Gate.
 - Added `ggHomeFull.jpg` (compressed from the user's screenshot with `sips`), shown in a fixed-height scroll frame with `tabindex="0"`.
@@ -69,9 +75,13 @@ Maintain the portfolio site at **titoburga.app** (static HTML on Vercel project 
 - No site/HTML code changed. Nothing committed or pushed.
 
 ## 5. Failures
+- [resolved] Resume role line split "Creative / Director" on phones: `&nbsp;` inside each title.
+- [resolved] Resume top bar had almost no space between "Portfolio" and the name on phones; my first fix overflowed by 32px at 320px: added a `max-width: 340px` rule (overflow 0).
+- [resolved] Told the user "Projects" was hidden behind the portrait on phones; wrong, the stats are above the photo (`z-index: 5`) and the gray label had low contrast. Made labels white with a dark shadow and corrected the statement.
+- [resolved] Card screenshots showed the contact popup instead of the card: the capture style forced `opacity:1` on every element. Retaken overriding only `.reveal`.
 - [resolved] Case study build script failed with `TypeError: expected str, bytes or os.PathLike object, not function`: a helper function `p()` overwrote the file-path variable `p`. Renamed the variable to `path` and reran; nothing had been written by the failed run.
 - [resolved] Design hook `tight-leading` on the case study headline (line-height 1.25 on a `<p>`): changed the element to `<h2>`, kept the spacing.
-- [open, deliberate] 86 text elements still fail contrast inside client case studies' own palettes (`project-nbcalories.html` 54, `project-nbc4.html` 23, `project-bulla.html` 7, `index.html` 1, `project-amyg.html` 1). Not fixed to avoid changing client designs.
+- [resolved 2026-12-23, user asked] 86 text elements still fail contrast inside client case studies' own palettes (`project-nbcalories.html` 54, `project-nbc4.html` 23, `project-bulla.html` 7, `index.html` 1, `project-amyg.html` 1). Not fixed to avoid changing client designs.
 - [resolved] Low-contrast gray (`--dim` `#555`, about 2.3:1) on about 44 pages: changed to `#8a8a8a` plus related fixes; 559 failing elements to 86 (see Changes).
 - [resolved] `project-bulla.html` overflowed horizontally by 7px at 390px: `.divider-line` was a fixed 404px; now `min(404px, 100%)`.
 - [resolved] `project-amyg.html` 7-10px text: raised to 11px after checking the badges in screenshots (VIP, Most Popular, NEW, Official fit; no clipping, no overflow).
@@ -93,6 +103,27 @@ Maintain the portfolio site at **titoburga.app** (static HTML on Vercel project 
 - [resolved] `curl` to DoH endpoints failed (exit 60 / 302 page): network is intercepting HTTPS; used `--resolve` to Vercel's IP instead.
 
 ## 6. Lessons
+### Don't force every element visible for a screenshot (2026-12-23)
+- Tried: injecting `*{opacity:1!important;transform:none!important}` before capturing the landing page project card.
+- Error / symptom: the screenshot showed the "Let's talk" contact popup over the card.
+- Cause: the hidden popup became visible too.
+- Fix: override only `.reveal`.
+- Next time: on `index.html` use `.reveal{opacity:1!important;transform:none!important;transition:none!important}`.
+
+### Check 320px and word wrapping after text or header edits (2026-12-23)
+- Tried: adding a third title to the resume role line and spacing out the top bar.
+- Error / symptom: "Creative Director" split across lines; 32px sideways overflow at 320px.
+- Cause: little width on phones; `white-space: nowrap` stops the bar from shrinking.
+- Fix: `&nbsp;` inside titles; tighter padding and letter spacing under 340px.
+- Next time: `screenshot.mjs` is 1440px only, so write a temporary `_shot.mjs` in the project root for 390px and 320px, record `scrollWidth - innerWidth`, delete the script afterward.
+
+### Check the cause before naming it (2026-12-23)
+- Tried: reporting from one screenshot that the portrait covered the word "Projects".
+- Error / symptom: wrong explanation given to the user.
+- Cause: did not read the CSS; it was contrast, not stacking.
+- Fix: read the `.hero-stats` rules, then corrected it.
+- Next time: read the styles before explaining a visual bug.
+
 ### Don't reuse short variable names in one-off build scripts (2026-12-21)
 - Tried: a Python script that rewrote a page, with `p` for the file path and later `def p(t)` for a paragraph helper.
 - Error / symptom: `TypeError: expected str, bytes or os.PathLike object, not function` at `open(p,'w')`; the second file was not edited either.

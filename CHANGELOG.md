@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-23
+
+**Added**
+- Your AI Engineer role at Astra-11 (2026) is on the resume, and "AI Engineer" is in the line under your name.
+- The landing page now mentions AI Engineering under your name, AI Automation in the scrolling strip, and AI Engineer in the browser tab title.
+
+**Changed**
+- The Global Gate case study now uses the company name where it said "the client".
+- The Mariachi replaces Cuatro as the first project on the landing page.
+- On phones, the resume top bar has more space and the "Years" and "Projects" labels on the landing page are easier to read.
+- Hard-to-read text on the NBCalories, NBC4, Bulla and AMYG case studies is stronger. Bright color blocks now carry dark text, and some colors are slightly deeper.
+
 ## 2026-12-21
 
 **Changed**
